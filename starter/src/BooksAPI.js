@@ -2,6 +2,7 @@ const api = "https://reactnd-books-api.udacity.com";
 
 let token = localStorage.token;
 
+// unique identifier for storing your bookshelf data on the backend server.
 if (!token) token = localStorage.token = Math.random().toString(36).substr(-8);
 
 const headers = {
