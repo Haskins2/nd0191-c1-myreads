@@ -5,6 +5,7 @@ import SearchBooks from "./SearchBooks";
 import ListBooks from "./ListBooks";
 // import { books } from "./books";
 import * as BooksAPI from "./BooksAPI";
+import { Routes, Route } from "react-router-dom";
 
 function App() {
   const [showSearchPage, setShowSearchpage] = useState(false);
@@ -36,17 +37,29 @@ function App() {
     });
   }
 
+  // return (
+  //   <div className="app">
+  //     {showSearchPage ? (
+  //       <SearchBooks onClose={() => setShowSearchpage(false)} />
+  //     ) : (
+  //       <ListBooks
+  //         books={books}
+  //         onChangeShelf={changeShelf}
+  //         onOpenSearch={() => setShowSearchpage(true)}
+  //       />
+  //     )}
+  //   </div>
+  // );
+
   return (
     <div className="app">
-      {showSearchPage ? (
-        <SearchBooks onClose={() => setShowSearchpage(false)} />
-      ) : (
-        <ListBooks
-          books={books}
-          onChangeShelf={changeShelf}
-          onOpenSearch={() => setShowSearchpage(true)}
+      <Routes>
+        <Route
+          path="/"
+          element={<ListBooks books={books} onChangeShelf={changeShelf} />}
         />
-      )}
+        <Route path="/search" element={<SearchBooks />} />
+      </Routes>
     </div>
   );
 }
