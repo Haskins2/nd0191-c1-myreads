@@ -8,11 +8,7 @@ function BookShelf({ title, books }) {
         <ol className="books-grid">
           {books.map((book) => (
             <li key={book.id}>
-              <Book
-                title={book.title}
-                authors={book.authors}
-                thumbnail={book.thumbnail}
-              />
+              <Book book={book} />
             </li>
           ))}
         </ol>

@@ -1,4 +1,7 @@
-function Book({ title, authors, thumbnail }) {
+function Book({ book }) {
+  const thumbnail = book.imageLinks?.thumbnail ?? "";
+  const authors = book.authors?.join(", ") ?? "";
+
   return (
     <div className="book">
       <div className="book-top">
@@ -22,7 +25,7 @@ function Book({ title, authors, thumbnail }) {
           </select>
         </div>
       </div>
-      <div className="book-title">{title}</div>
+      <div className="book-title">{book.title}</div>
       <div className="book-authors">{authors}</div>
     </div>
   );
