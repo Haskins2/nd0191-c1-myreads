@@ -8,7 +8,6 @@ import * as BooksAPI from "./BooksAPI";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
-  const [showSearchPage, setShowSearchpage] = useState(false);
   const [books, setBooks] = useState([]);
   useEffect(() => {
     BooksAPI.getAll().then((books) => {
