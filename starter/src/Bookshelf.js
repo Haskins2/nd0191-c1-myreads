@@ -1,6 +1,6 @@
 import Book from "./Book";
 
-function BookShelf({ title, books }) {
+function BookShelf({ title, books, onChangeShelf }) {
   return (
     <div className="bookshelf">
       <h2 className="bookshelf-title">{title}</h2>
@@ -8,7 +8,7 @@ function BookShelf({ title, books }) {
         <ol className="books-grid">
           {books.map((book) => (
             <li key={book.id}>
-              <Book book={book} />
+              <Book book={book} onChangeShelf={onChangeShelf} />
             </li>
           ))}
         </ol>

@@ -15,12 +15,37 @@ function App() {
     });
   }, []);
 
+  // function changeShelf(book, shelf) {
+  //   BooksAPI.update(book, shelf).then(() => {
+  //     setBooks(
+  //       books.map((prev) => {
+  //         if (prev.id === book.id) {
+  //           return { ...prev, shelf };
+  //         }
+  //         return prev;
+  //       }),
+  //     );
+  //   });
+  // }
+
+  function changeShelf(book, shelf) {
+    BooksAPI.update(book, shelf).then(() => {
+      setBooks((prev) =>
+        prev.map((b) => (b.id === book.id ? { ...b, shelf } : b)),
+      );
+    });
+  }
+
   return (
     <div className="app">
       {showSearchPage ? (
         <SearchBooks onClose={() => setShowSearchpage(false)} />
       ) : (
-        <ListBooks books={books} onOpenSearch={() => setShowSearchpage(true)} />
+        <ListBooks
+          books={books}
+          onChangeShelf={changeShelf}
+          onOpenSearch={() => setShowSearchpage(true)}
+        />
       )}
     </div>
   );

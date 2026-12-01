@@ -1,6 +1,6 @@
 import BookShelf from "./Bookshelf";
 
-function ListBooks({ books, onOpenSearch }) {
+function ListBooks({ books, onOpenSearch, onChangeShelf }) {
   return (
     <div className="list-books">
       <div className="list-books-title">
@@ -11,14 +11,17 @@ function ListBooks({ books, onOpenSearch }) {
           <BookShelf
             title="Currently Reading"
             books={books.filter((b) => b.shelf === "currentlyReading")}
+            onChangeShelf={onChangeShelf}
           />
           <BookShelf
             title="Want to Read"
             books={books.filter((b) => b.shelf === "wantToRead")}
+            onChangeShelf={onChangeShelf}
           />
           <BookShelf
             title="Read"
             books={books.filter((b) => b.shelf === "read")}
+            onChangeShelf={onChangeShelf}
           />
         </div>
       </div>

@@ -1,4 +1,4 @@
-function Book({ book }) {
+function Book({ book, onChangeShelf }) {
   const thumbnail = book.imageLinks?.thumbnail ?? "";
   const authors = book.authors?.join(", ") ?? "";
 
@@ -14,7 +14,10 @@ function Book({ book }) {
           }}
         ></div>
         <div className="book-shelf-changer">
-          <select>
+          <select
+            value={book.shelf ?? "none"}
+            onChange={(e) => onChangeShelf(book, e.target.value)}
+          >
             <option value="none" disabled>
               Move to...
             </option>
