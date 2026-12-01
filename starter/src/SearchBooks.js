@@ -16,10 +16,12 @@ function SearchBooks({ onChangeShelf, books = [] }) {
       return;
     }
 
-    BooksAPI.search(query, 20).then((data) => {
+    const searchBooks = async () => {
+      const data = await BooksAPI.search(query, 20);
       if (ignore) return;
       setResults(Array.isArray(data) ? data : []);
-    });
+    };
+    searchBooks();
 
     return () => {
       ignore = true;
@@ -43,17 +45,15 @@ function SearchBooks({ onChangeShelf, books = [] }) {
       </div>
       <div className="search-books-results">
         <ol className="books-grid">
-          <ol className="books-grid">
-            {results.map((result) => {
-              const match = books.find((b) => b.id === result.id);
-              const book = { ...result, shelf: match ? match.shelf : "none" };
-              return (
-                <li key={book.id}>
-                  <Book book={book} onChangeShelf={onChangeShelf} />
-                </li>
-              );
-            })}
-          </ol>
+          {results.map((result) => {
+            const match = books.find((b) => b.id === result.id);
+            const book = { ...result, shelf: match ? match.shelf : "none" };
+            return (
+              <li key={book.id}>
+                <Book book={book} onChangeShelf={onChangeShelf} />
+              </li>
+            );
+          })}
         </ol>
       </div>
     </div>

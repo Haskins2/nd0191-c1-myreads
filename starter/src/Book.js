@@ -18,7 +18,7 @@ function Book({ book, onChangeShelf }) {
             value={book.shelf ?? "none"}
             onChange={(e) => onChangeShelf(book, e.target.value)}
           >
-            <option value="none" disabled>
+            <option value="move" disabled>
               Move to...
             </option>
             <option value="currentlyReading">Currently Reading</option>

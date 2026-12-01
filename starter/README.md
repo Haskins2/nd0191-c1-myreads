@@ -1,94 +1,77 @@
-# MyReads Project
+# MyReads: A Book Tracking App
 
-This is the starter template for the final assessment project for Udacity's React Fundamentals course. The goal of this template is to save you time by providing a static example of the CSS and HTML markup that may be used, but without any of the React code that is needed to complete the project. If you choose to start with this template, your job will be to add interactivity to the app by refactoring the static code in this template.
+MyReads is a React single-page app for organising books onto three shelves: **Currently Reading**, **Want to Read** and **Read**. You can move books between shelves, search a catalogue for new books and add them to a shelf. Your shelves are saved on Udacity's books API, so they persist across page refreshes.
 
-Of course, you are free to start this project from scratch if you wish! Just be sure to use [Create React App](https://reactjs.org/docs/create-a-new-react-app.html) to bootstrap the project.
+This project is the final assessment for Udacity's React Fundamentals course, built from the provided starter template.
 
-## TL;DR
+## Features
 
-To get started developing right away:
+- **Main page (`/`)** loads your books from the backend with `BooksAPI.getAll` and shows them on three shelves.
+- **Shelf changer:** each book has a dropdown showing its current shelf. Choosing another shelf moves it (saved with `BooksAPI.update`). Choosing **None** removes it from your shelves.
+- **Search page (`/search`)** queries `BooksAPI.search` as you type:
+  - An empty query shows no results.
+  - Queries the backend doesn't recognise show no results, rather than stale ones.
+  - Out-of-order responses are ignored, so results always match the latest query.
+  - Books already on a shelf show that shelf in their dropdown; all others show **None**.
+  - Adding a book from search puts it straight onto the main page.
+- **Routing** with React Router: the main page links to `/search` and the search page links back to `/`. The browser back button and direct links both work.
+- Books without a cover image or authors are displayed safely.
 
-- install all project dependencies with `npm install`
-- start the development server with `npm start`
+## Getting started
 
-## What You're Getting
+You'll need [Node.js](https://nodejs.org/) and npm.
 
 ```bash
-├── CONTRIBUTING.md
-├── README.md - This file.
-├── SEARCH_TERMS.md # The whitelisted short collection of available search terms for you to use with your app.
-├── package.json # npm package manager file. It's unlikely that you'll need to modify this.
-├── public
-│   ├── favicon.ico # React Icon, You may change if you wish.
-│   └── index.html # DO NOT MODIFY
-└── src
-    ├── App.css # Styles for your app. Feel free to customize this as you desire.
-    ├── App.js # This is the root of your app. Contains static HTML right now.
-    ├── App.test.js # Used for testing. Provided with Create React App. Testing is encouraged, but not required.
-    ├── BooksAPI.js # A JavaScript API for the provided Udacity backend. Instructions for the methods are below.
-    ├── icons # Helpful images for your app. Use at your discretion.
-    │   ├── add.svg
-    │   ├── arrow-back.svg
-    │   └── arrow-drop-down.svg
-    ├── index.css # Global styles. You probably won't need to change anything here.
-    └── index.js # You should not need to modify this file. It is used for DOM rendering only.
+cd starter
+npm install
+npm start
 ```
 
-Remember that good React design practice is to create new JS files for each component and use import/require statements to include them where they are needed.
+The app opens at [http://localhost:3000](http://localhost:3000).
 
-## Backend Server
+## Component structure
 
-To simplify your development process, we've provided a backend server for you to develop against. The provided file [`BooksAPI.js`](src/BooksAPI.js) contains the methods you will need to perform necessary operations on the backend:
+![Component tree](../tree.png)
 
-- [`getAll`](#getall)
-- [`update`](#update)
-- [`search`](#search)
+`App` owns the list of shelved books and the `changeShelf` function. It passes them down as props, and `Book` calls `onChangeShelf` when its dropdown changes. `SearchBooks` keeps its own `query` and `results` state and works out each result's shelf from the books passed in from `App`.
 
-### `getAll`
+## File structure
 
-Method Signature:
-
-```js
-getAll();
+```bash
+starter/
+├── package.json
+├── public/
+│   ├── favicon.ico
+│   └── index.html
+└── src/
+    ├── index.js        # Renders <App /> inside React Router's BrowserRouter
+    ├── App.js          # Holds the books state, changeShelf, and the "/" and "/search" routes
+    ├── ListBooks.js    # Main page: title, three shelves, link to search
+    ├── Bookshelf.js    # One shelf: a title and a grid of books
+    ├── Book.js         # One book: cover, title, authors and shelf dropdown
+    ├── SearchBooks.js  # Search page: controlled input, search results, link back home
+    ├── BooksAPI.js     # Client for Udacity's books backend (getAll, get, update, search)
+    ├── App.css         # App styles
+    ├── index.css       # Global styles
+    └── icons/          # SVG icons used by the CSS
 ```
 
-- Returns a Promise which resolves to a JSON object containing a collection of book objects.
-- This collection represents the books currently in the bookshelves in your app.
+## Backend API
 
-### `update`
+[`BooksAPI.js`](src/BooksAPI.js) talks to Udacity's backend at `https://reactnd-books-api.udacity.com`. A random token is stored in your browser's `localStorage`, and the server keeps your shelves under that token, so each browser has its own shelves.
 
-Method Signature:
+| Method | Purpose |
+| --- | --- |
+| `getAll()` | Returns all books on your shelves |
+| `update(book, shelf)` | Moves a book to `"currentlyReading"`, `"wantToRead"`, `"read"` or `"none"` |
+| `search(query, maxResults)` | Returns up to `maxResults` matching books (without shelf info) |
+| `get(bookId)` | Returns a single book |
 
-```js
-update(book, shelf);
-```
+## Search terms
 
-- book: `<Object>` containing at minimum an `id` attribute
-- shelf: `<String>` contains one of ["wantToRead", "currentlyReading", "read"]
-- Returns a Promise which resolves to a JSON object containing the response data of the POST request
+The backend only responds to a fixed list of search terms. Examples include `React`, `Programming`, `Poetry`, `Art` and `Fitness`. Any other term returns no results.
 
-### `search`
+## Built with
 
-Method Signature:
-
-```js
-search(query);
-```
-
-- query: `<String>`
-- Returns a Promise which resolves to a JSON object containing a collection of a maximum of 20 book objects.
-- These books do not know which shelf they are on. They are raw results only. You'll need to make sure that books have the correct state while on the search page.
-
-## Important
-
-The backend API uses a fixed set of cached search results and is limited to a particular set of search terms, which can be found in [SEARCH_TERMS.md](SEARCH_TERMS.md). That list of terms are the _only_ terms that will work with the backend, so don't be surprised if your searches for Basket Weaving or Bubble Wrap don't come back with any results.
-
-## Create React App
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app). You can find more information on how to perform common tasks [here](https://github.com/facebook/create-react-app/blob/main/packages/cra-template/template/README.md).
-
-## Contributing
-
-This repository is the starter code for _all_ Udacity students. Therefore, we most likely will not accept pull requests.
-
-For details, check out [CONTRIBUTING.md](CONTRIBUTING.md).
+- [React](https://reactjs.org/) 17, bootstrapped with [Create React App](https://github.com/facebook/create-react-app)
+- [React Router](https://reactrouter.com/) v6
