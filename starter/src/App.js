@@ -31,9 +31,10 @@ function App() {
 
   function changeShelf(book, shelf) {
     BooksAPI.update(book, shelf).then(() => {
-      setBooks((prev) =>
-        prev.map((b) => (b.id === book.id ? { ...b, shelf } : b)),
-      );
+      setBooks((prev) => {
+        const others = prev.filter((b) => b.id !== book.id);
+        return shelf === "none" ? others : [...others, { ...book, shelf }];
+      });
     });
   }
 
@@ -58,7 +59,10 @@ function App() {
           path="/"
           element={<ListBooks books={books} onChangeShelf={changeShelf} />}
         />
-        <Route path="/search" element={<SearchBooks />} />
+        <Route
+          path="/search"
+          element={<SearchBooks onChangeShelf={changeShelf} books={books} />}
+        />
       </Routes>
     </div>
   );

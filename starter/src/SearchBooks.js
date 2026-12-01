@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import * as BooksAPI from "./BooksAPI";
 import Book from "./Book";
 
-function SearchBooks() {
+function SearchBooks({ onChangeShelf, books = [] }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
 
@@ -16,9 +16,9 @@ function SearchBooks() {
       return;
     }
 
-    BooksAPI.search(query, 20).then((books) => {
+    BooksAPI.search(query, 20).then((data) => {
       if (ignore) return;
-      setResults(Array.isArray(books) ? books : []);
+      setResults(Array.isArray(data) ? data : []);
     });
 
     return () => {
@@ -43,11 +43,17 @@ function SearchBooks() {
       </div>
       <div className="search-books-results">
         <ol className="books-grid">
-          {results.map((book) => (
-            <li key={book.id}>
-              <Book book={book} />
-            </li>
-          ))}
+          <ol className="books-grid">
+            {results.map((result) => {
+              const match = books.find((b) => b.id === result.id);
+              const book = { ...result, shelf: match ? match.shelf : "none" };
+              return (
+                <li key={book.id}>
+                  <Book book={book} onChangeShelf={onChangeShelf} />
+                </li>
+              );
+            })}
+          </ol>
         </ol>
       </div>
     </div>
