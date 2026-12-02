@@ -2,6 +2,7 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import SearchBooks from "./SearchBooks";
 import ListBooks from "./ListBooks";
+import Layout from "./Layout";
 import * as BooksAPI from "./BooksAPI";
 import { Routes, Route } from "react-router-dom";
 
@@ -33,14 +34,16 @@ function App() {
   return (
     <div className="app">
       <Routes>
-        <Route
-          path="/"
-          element={<ListBooks books={books} onChangeShelf={changeShelf} />}
-        />
-        <Route
-          path="/search"
-          element={<SearchBooks onChangeShelf={changeShelf} books={books} />}
-        />
+        <Route element={<Layout />}>
+          <Route
+            path="/"
+            element={<ListBooks books={books} onChangeShelf={changeShelf} />}
+          />
+          <Route
+            path="/search"
+            element={<SearchBooks onChangeShelf={changeShelf} books={books} />}
+          />
+        </Route>
       </Routes>
     </div>
   );
