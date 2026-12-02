@@ -27,6 +27,8 @@ function SearchBooks({ onChangeShelf, books = [] }) {
       ignore = true;
     };
   }, [query]);
+  // here the dependency list is the query state variable, so the function will run whenever the query changes (any character update)
+  // we set an ignore flag to false, and if the query is empty, we set the results to an empty array and return early.
 
   return (
     <div className="search-books">
